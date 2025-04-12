@@ -1,6 +1,6 @@
 # 📚 Navegação
 
-- [🏠 Home](🏠-Introdução)
+- [🏠 Home](Home)
 - [📐 Padrões de Projeto](📐-Padrões-de-Projeto)
 - [📝 Princípios de Projeto](📝-Princípios-de-Projeto)
 - [⚙️ Framework](⚙️-Framework)
