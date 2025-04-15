@@ -32,10 +32,8 @@
 ### 📖 Padrão: Factory
 *Descrição breve de onde e como foi aplicado.*
 
-```
 ```javascript
 // Trecho de código que exemplifica a aplicação do padrão
-```
 ```
 
 ---
@@ -43,10 +41,8 @@
 ### 📖 Padrão: Strategy
 *Descrição breve de onde e como foi aplicado.*
 
-```
 ```javascript
 // Trecho de código que exemplifica a aplicação do padrão
-```
 ```
 
 ---
@@ -54,10 +50,8 @@
 ### 📖 Padrão: Observer
 *Descrição breve de onde e como foi aplicado.*
 
-```
 ```javascript
 // Trecho de código que exemplifica a aplicação do padrão
-```
 ```
 
 ---
