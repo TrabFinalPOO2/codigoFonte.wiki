@@ -14,7 +14,7 @@
 
 4. Observer
 
-> Utilizado para permitir que diferentes partes do sistema sejam notificadas automaticamente quando determinada ação ocorrer, como, por exemplo, quando um novo pin for adicionado ou salvo em uma pasta. Com o padrão Observer, é possível atualizar interfaces ou logs de atividades de forma desacoplada e reativa, melhorando a comunicação entre os componentes.
+> Empregado para permitir que diferentes partes do sistema sejam notificadas automaticamente quando determinada ação ocorrer, como, por exemplo, quando um novo pin for adicionado ou salvo em uma pasta. Com o padrão Observer, é possível atualizar interfaces ou logs de atividades de forma desacoplada e reativa, melhorando a comunicação entre os componentes.
 
 ---
 
