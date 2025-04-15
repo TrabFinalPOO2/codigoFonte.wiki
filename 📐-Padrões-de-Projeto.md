@@ -23,10 +23,8 @@
 ### 📖 Padrão: Singleton  
 *Descrição breve de onde e como foi aplicado.*
 
-```
 ```javascript
 // Trecho de código que exemplifica a aplicação do padrão
-```
 ```
 
 ---
