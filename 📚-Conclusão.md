@@ -21,13 +21,20 @@ Durante o desenvolvimento deste projeto, adquirimos importantes lições sobre b
 
 6. **Evolução iterativa:** Adotar uma abordagem incremental permitiu validar nossas decisões de design em etapas menores, facilitando a correção de rumo quando necessária.
 
----
 
 ## 📌 Dificuldades Encontradas  
 
 O desenvolvimento do sistema Pinboard não foi isento de desafios. Entre as principais dificuldades encontradas, destacamos:
 
 1. **Balanceamento entre padrões e simplicidade:** Em alguns momentos, foi desafiador determinar quando aplicar padrões de projeto mais elaborados e quando optar por soluções mais simples e diretas. Aprendemos que nem sempre mais padrões significam melhor design - é crucial avaliar o contexto e as necessidades específicas de cada componente.
-2. 
 
+2. **Gerenciamento de estado na aplicação web:** A natureza dinâmica da interface do usuário trouxe desafios significativos para manter a consistência de estado entre frontend e backend, especialmente nas funcionalidades de tempo real como notificações.
+
+3. **Integração entre diferentes tecnologias:** Combinar Spring Boot, Hibernate, e frameworks frontend exigiu uma curva de aprendizado considerável para garantir a interoperabilidade adequada entre todas as camadas do sistema.
+
+4. **Performance em consultas complexas:** Algumas funcionalidades, como a busca avançada com múltiplos critérios e ordenações personalizadas, demandaram otimizações significativas para manter o desempenho aceitável conforme o volume de dados aumentava.
+
+Apesar desses desafios, o resultado final demonstra como a aplicação consistente de princípios de engenharia de software e padrões de projeto pode levar a um sistema robusto, flexível e de fácil manutenção. O Pinboard não apenas atende aos requisitos funcionais estabelecidos, mas também estabelece uma base sólida para evolução futura.
+
+A experiência adquirida neste projeto reforça a importância de uma base teórica sólida em design de software, bem como a necessidade de equilíbrio entre teoria e pragmatismo durante a implementação. Para trabalhos futuros, pretendemos explorar a aplicação de padrões arquiteturais mais abrangentes, como Microservices, e investir em práticas avançadas de DevOps para otimizar ainda mais o ciclo de desenvolvimento.
 ---
