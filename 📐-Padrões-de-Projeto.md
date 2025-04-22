@@ -106,13 +106,14 @@ public class DateStrategy implements SortingStrategy {
   }
 }
 ```
+A implementação do padrão Strategy para ordenação nos trouxe bastante flexibilidade ao sistema. Um dos desafios que enfrentamos foi tornar as estratégias genéricas o suficiente para trabalhar com diferentes tipos de coleções, mas específicas o suficiente para ordenar corretamente os pins. Decidimos usar generics com verificação de tipo em tempo de execução, o que não é ideal em termos de design, mas foi uma solução prática para nosso caso de uso. No futuro, pretendemos refinar esta abordagem para melhorar a segurança de tipos.
 
 ---
 
 ### 📖 Padrão: Observer
 Implementado para notificar componentes sobre alterações nos pins.
 
-```java
+```javascript
 public interface PinObserver {
   void update(String message, Long pinId);
 }
@@ -152,7 +153,7 @@ public class PinNotificationService implements PinSubject {
 
 Implementado para estender funcionalidades de pins dinamicamente.
 
-```java
+```javascript
 public interface PinComponent {
   String render();
   int getLikes();
