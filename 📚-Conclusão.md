@@ -37,4 +37,5 @@ O desenvolvimento do sistema Pinboard não foi isento de desafios. Entre as prin
 Apesar desses desafios, o resultado final demonstra como a aplicação consistente de princípios de engenharia de software e padrões de projeto pode levar a um sistema robusto, flexível e de fácil manutenção. O Pinboard não apenas atende aos requisitos funcionais estabelecidos, mas também estabelece uma base sólida para evolução futura.
 
 A experiência adquirida neste projeto reforça a importância de uma base teórica sólida em design de software, bem como a necessidade de equilíbrio entre teoria e pragmatismo durante a implementação. Para trabalhos futuros, pretendemos explorar a aplicação de padrões arquiteturais mais abrangentes, como Microservices, e investir em práticas avançadas de DevOps para otimizar ainda mais o ciclo de desenvolvimento.
+
 ---
