@@ -2,61 +2,177 @@
 
 1. Responsabilidade Única 
 
-> O Princípio da Responsabilidade Única (SRP) estabelece que uma classe deve ter apenas um motivo para mudar, ou seja, deve ser responsável por uma única parte da funcionalidade do sistema. Isso facilita a manutenção, o entendimento e a reutilização do código, evitando que alterações em um comportamento afetem indevidamente outros.
+> O Princípio da Responsabilidade Única (SRP) estabelece que uma classe deve ter apenas um motivo para mudar, ou seja, deve ser responsável por uma única parte da funcionalidade do sistema. Isso facilita a manutenção, o entendimento e a reutilização do código, evitando que alterações em um comportamento afetem indevidamente outros. No projeto, isso é evidenciado pela separação clara de responsabilidades entre as classes que gerenciam configurações, criam pins e implementam estratégias de ordenação, facilitando a manutenção e reutilização do código.
 
 2. Aberto/Fechado
 
-> O Princípio Aberto/Fechado (OCP) define que as classes devem estar abertas para extensão, mas fechadas para modificação, permitindo que novas funcionalidades sejam adicionadas por meio de heranças ou composição, sem alterar o código já existente, o que reduz riscos de erros em partes estáveis do sistema.
+> O Princípio Aberto/Fechado (OCP) define que as classes devem estar abertas para extensão, mas fechadas para modificação, permitindo que novas funcionalidades sejam adicionadas por meio de heranças ou composição. No projeto, este princípio é aplicado através do uso de padrões como Strategy e Decorator, permitindo que novas estratégias de ordenação e funcionalidades de pins sejam adicionadas sem modificar o código existente, reduzindo riscos de erros em partes estáveis do sistema.
 
 3. Substituição de Liskov
 
-> Já o Princípio de Substituição de Liskov (LSP) afirma que objetos de uma classe derivada devem poder substituir objetos da classe base sem alterar o comportamento esperado do sistema, garantindo a integridade e a previsibilidade ao trabalhar com hierarquias de classes.
+> O Princípio de Substituição de Liskov (LSP) afirma que objetos de uma classe derivada devem poder substituir objetos da classe base sem alterar o comportamento esperado do sistema. No projeto, isso é demonstrado na hierarquia dos diferentes tipos de pins (ImagePin, VideoPin, ArticlePin) que podem ser usados de forma polimórfica em qualquer contexto que espere um objeto do tipo Pin, garantindo a integridade do sistema.
 
 4.  Inversão de Dependência
 
-> O Princípio de Inversão de Dependência (DIP) orienta que módulos de alto nível não devem depender de módulos de baixo nível, ambos devem depender de abstrações, promovendo flexibilidade e baixo acoplamento. Assim, detalhes dependem de abstrações e não o contrário, tornando o sistema mais adaptável a mudanças.
+> O Princípio de Inversão de Dependência (DIP) orienta que módulos de alto nível não devem depender de módulos de baixo nível, ambos devem depender de abstrações. No projeto, isso é implementado através do uso de interfaces como PinComponent, PinObserver e SortingStrategy, permitindo que os componentes de alto nível trabalhem com abstrações em vez de implementações concretas, tornando o sistema mais flexível e desacoplado.
 
 5. Demeter
 
-> Por fim, a Lei de Demeter (LoD) recomenda que um objeto deve se comunicar apenas com seus objetos diretamente associados, evitando dependências desnecessárias e o acesso excessivo a estruturas internas de outros objetos, o que melhora a modularidade e facilita a manutenção do sistema.
+> A Lei de Demeter (LoD) recomenda que um objeto deve se comunicar apenas com seus objetos diretamente associados. No projeto, isso é observado na forma como os componentes interagem, especialmente nas classes que utilizam o padrão Observer, onde cada observador interage apenas com as informações necessárias recebidas através da interface de notificação, sem precisar conhecer os detalhes internos dos outros componentes.
 
 ---
 
 ## 📌 Exemplos de Código  
 
 ### 📖 Princípio: Responsabilidade Única
-*Descrição breve de onde e como foi aplicado.*
+
+Aplicado na separação de responsabilidades entre classes como PinFactory e as estratégias de ordenação.
 
 ```javascript
-// Trecho de código que exemplifica a aplicação do princípio
+// Classe com responsabilidade única de criar diferentes tipos de pins
+public class PinFactory {
+    public Pin createPin(String type, String title, String description, String url, Long userId) {
+        switch (type.toLowerCase()) {
+            case "image":
+                return new ImagePin(title, description, url, userId);
+            case "video":
+                return new VideoPin(title, description, url, userId);
+            case "article":
+                return new ArticlePin(title, description, url, userId);
+            default:
+                throw new IllegalArgumentException("Tipo de pin não suportado: " + type);
+        }
+    }
+}
 ```
+Em nossa implementação do Princípio de Responsabilidade Única, buscamos isolar cada funcionalidade em classes específicas. Inicialmente, tínhamos classes com múltiplas responsabilidades, o que tornava o código confuso e difícil de manter. Ao refatorar e aplicar o SRP, conseguimos um código muito mais organizado e testável.
 
 ### 📖 Princípio: Aberto/Fechado 
-*Descrição breve de onde e como foi aplicado.*
+
+Aplicado nas estratégias de ordenação e nos decoradores de pins.
 
 ```javascript
-// Trecho de código que exemplifica a aplicação do princípio
+// Interface que permite adicionar novas estratégias sem modificar código existente
+public interface SortingStrategy {
+  <T> List<T> sort(List<T> items);
+  String getDescription();
+}
+
+// Nova estratégia pode ser adicionada sem modificar o cliente que utiliza SortingStrategy
+public class PopularityStrategy implements SortingStrategy {
+  @Override
+  public <T> List<T> sort(List<T> items) {
+    return items.stream()
+        .sorted((o1, o2) -> {
+          if (o1 instanceof Pin && o2 instanceof Pin) 
+              return ((Pin) o2).getLikes() - ((Pin) o1).getLikes();
+          return 0;
+        })
+        .collect(Collectors.toList());
+  }
+  
+  @Override
+  public String getDescription() {
+    return "Ordenar por Popularidade";
+  }
+}
 ```
+Ao aplicar o Princípio Aberto/Fechado com o padrão Strategy, enfrentamos o desafio inicial de identificar quais partes do sistema realmente precisavam ser extensíveis. Descobrimos que a ordenação de pins era um ponto crítico que necessitava de flexibilidade, e a implementação das estratégias nos permitiu adicionar novos algoritmos de ordenação sem modificar o código existente.
 
 ### 📖 Princípio: Substituição de Liskov  
-*Descrição breve de onde e como foi aplicado.*
+
+Aplicado na hierarquia de classes Pin, ImagePin, VideoPin e ArticlePin.
 
 ```javascript
-// Trecho de código que exemplifica a aplicação do princípio
-```
+// Classe base Pin com comportamento comum
+public abstract class Pin {
+    private Long id;
+    private String title;
+    private String description;
+    private LocalDateTime createdAt;
+    private int likes;
+    private Long userId;
+    
+    // Comportamento comum a todos os pins
+    public void incrementLikes() {
+        this.likes++;
+    }
+    
+    // Getters e setters
+}
 
-### 📖 Princípio: Inversão de Dependência  
-*Descrição breve de onde e como foi aplicado.*
+// Subclasse que respeita o contrato da classe base
+public class ImagePin extends Pin {
+    private String imageUrl;
+    
+    public ImagePin(String title, String description, String imageUrl, Long userId) {
+        super();
+        setTitle(title);
+        setDescription(description);
+        setCreatedAt(LocalDateTime.now());
+        setLikes(0);
+        setUserId(userId);
+        this.imageUrl = imageUrl;
+    }
+    
+    // Métodos específicos que não quebram o comportamento esperado
+}
+```
+A aplicação do Princípio de Substituição de Liskov na hierarquia de pins foi um desafio interessante. Precisamos garantir que todos os tipos específicos de pins mantivessem o contrato estabelecido pela classe base, permitindo que qualquer código que espere um Pin genérico funcione corretamente com ImagePin, VideoPin ou ArticlePin.
+
+### 📖 Princípio: Inversão de Dependência 
+ 
+Aplicado no uso de interfaces para desacoplar componentes de alto e baixo nível.
 
 ```javascript
-// Trecho de código que exemplifica a aplicação do princípio
+// Interface que define o contrato para observadores de pins
+public interface PinObserver {
+  void update(String message, Long pinId);
+}
+
+// Classe de alto nível que depende da abstração, não da implementação
+@Service
+public class PinNotificationService implements PinSubject {
+  private List<PinObserver> observers = new ArrayList<>();
+  
+  @Override
+  public void registerObserver(PinObserver observer) {
+    observers.add(observer);
+  }
+  
+  // O serviço trabalha com a interface PinObserver, não com implementações específicas
+  @Override
+  public void notifyObservers(String message, Long pinId) {
+    for (PinObserver observer : observers) {
+      observer.update(message, pinId);
+    }
+  }
+}
 ```
+Um dos principais desafios na aplicação do Princípio de Inversão de Dependência foi encontrar o nível adequado de abstração. Inicialmente, criamos abstrações muito específicas ou muito genéricas, o que não trazia os benefícios esperados. Após algumas iterações, conseguimos abstrações equilibradas como PinObserver e SortingStrategy, que desacoplaram efetivamente os componentes do sistema.
 
 ### 📖 Princípio: Demeter  
-*Descrição breve de onde e como foi aplicado.*
+
+Aplicado na comunicação entre componentes, evitando cadeias de acesso a objetos.
 
 ```javascript
-// Trecho de código que exemplifica a aplicação do princípio
+@Component
+public class ActivityLogObserver implements PinObserver {
+  private List<String> activityLog = new ArrayList<>();
+  
+  @Override
+  public void update(String message, Long pinId) {
+    // Interage apenas com seus próprios membros e parâmetros recebidos
+    String logEntry = LocalDateTime.now() + " - Pin #" + pinId + ": " + message;
+    activityLog.add(logEntry);
+    System.out.println("Log registrado: " + logEntry);
+  }
+  
+  // Não expõe a estrutura interna, apenas fornece o necessário
+  public List<String> getRecentActivities() {
+    int size = activityLog.size();
+    return activityLog.subList(Math.max(0, size - 10), size);
+  }
+}
 ```
-
----
+A aplicação da Lei de Demeter nos fez repensar várias partes do código onde tínhamos longas cadeias de chamadas de método. Percebemos que isso criava um acoplamento excessivo e tornava o código frágil a mudanças. Ao reestruturar para respeitar a Lei de Demeter, obtivemos um código mais resiliente e fácil de manter, embora às vezes isso tenha exigido a criação de métodos adicionais para encapsular comportamentos.
