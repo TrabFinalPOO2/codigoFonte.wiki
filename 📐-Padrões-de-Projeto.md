@@ -54,33 +54,120 @@ public class ConfigurationManager {
 ```
 Em nossa implementação do padrão Singleton no ConfigurationManager, optamos por utilizar o método getInstance() sincronizado para garantir thread-safety em ambientes multithread. Um dos desafios que enfrentamos foi determinar quais configurações realmente precisavam ser centralizadas em uma única instância. Decidimos manter apenas configurações globais essenciais como nome da aplicação, versão e modo de depuração, evitando sobrecarregar esta classe com responsabilidades adicionais.
 
-***
+---
 
 ### 📖 Padrão: Factory
-*Descrição breve de onde e como foi aplicado.*
+
+Implementado na classe PinFactory para criar diferentes tipos de pins sem expor os detalhes de implementação.
 
 ```javascript
-// Trecho de código que exemplifica a aplicação do padrão
+public class PinFactory {
+    public Pin createPin(String type, String title, String description, String url, Long userId) {
+        switch (type.toLowerCase()) {
+            case "image":
+                return new ImagePin(title, description, url, userId);
+            case "video":
+                return new VideoPin(title, description, url, userId);
+            case "article":
+                return new ArticlePin(title, description, url, userId);
+            default:
+                throw new IllegalArgumentException("Tipo de pin não suportado: " + type);
+        }
+    }
+}
 ```
 
 ---
 
 ### 📖 Padrão: Strategy
-*Descrição breve de onde e como foi aplicado.*
+Implementado através da interface SortingStrategy e classes concretas para diferentes estratégias de ordenação.
 
 ```javascript
-// Trecho de código que exemplifica a aplicação do padrão
+public interface SortingStrategy {
+  <T> List<T> sort(List<T> items);
+  String getDescription();
+}
+
+public class DateStrategy implements SortingStrategy {
+  @Override
+  public <T> List<T> sort(List<T> items) {
+    return items.stream()
+        .sorted((o1, o2) -> {
+          if (o1 instanceof Pin && o2 instanceof Pin) 
+              return ((Pin) o2).getCreatedAt().compareTo(((Pin) o1).getCreatedAt());
+          return 0;
+        })
+        .collect(Collectors.toList());
+  }
+  
+  @Override
+  public String getDescription() {
+    return "Ordenar por Data";
+  }
+}
 ```
 
 ---
 
 ### 📖 Padrão: Observer
-*Descrição breve de onde e como foi aplicado.*
+Implementado para notificar componentes sobre alterações nos pins.
 
-```javascript
-// Trecho de código que exemplifica a aplicação do padrão
+```java
+public interface PinObserver {
+  void update(String message, Long pinId);
+}
+
+public interface PinSubject {
+  void registerObserver(PinObserver observer);
+  void removeObserver(PinObserver observer);
+  void notifyObservers(String message, Long pinId);
+}
+
+@Service
+public class PinNotificationService implements PinSubject {
+  private List<PinObserver> observers = new ArrayList<>();
+  
+  @Override
+  public void registerObserver(PinObserver observer) {
+    observers.add(observer);
+  }
+  
+  @Override
+  public void removeObserver(PinObserver observer) {
+    observers.remove(observer);
+  }
+  
+  @Override
+  public void notifyObservers(String message, Long pinId) {
+    for (PinObserver observer : observers) {
+      observer.update(message, pinId);
+    }
+  }
+}
 ```
 
 ---
 
 ### 📖 Padrão: Decorator
+
+Implementado para estender funcionalidades de pins dinamicamente.
+
+```java
+public interface PinComponent {
+  String render();
+  int getLikes();
+}
+
+public class FeaturedPinDecorator extends PinDecorator {
+  public FeaturedPinDecorator(PinComponent decoratedPin) {
+    super(decoratedPin);
+  }
+  
+  @Override
+  public String render() {
+    return "<div class='pin featured'>" +
+           "<div class='featured-badge'><i class='fa fa-star'></i> Destaque</div>" +
+           decoratedPin.render().replace("<div class='pin'>", "");
+  }
+}
+```
