@@ -76,6 +76,7 @@ public class PinFactory {
     }
 }
 ```
+Ao implementar o padrão Factory para os pins, enfrentamos o desafio de manter a flexibilidade para adicionar novos tipos de pins no futuro sem modificar o código existente. Nossa solução atual com switch pode ser melhorada em versões futuras, possivelmente utilizando reflexão ou um registro de criadores para reduzir o acoplamento. Entretanto, a abordagem atual ofereceu um bom equilíbrio entre simplicidade e extensibilidade para os três tipos de pins que inicialmente identificamos como necessários.
 
 ---
 
@@ -146,6 +147,7 @@ public class PinNotificationService implements PinSubject {
   }
 }
 ```
+Nossa implementação do padrão Observer com o PinNotificationService apresentou desafios interessantes, especialmente em relação ao gerenciamento do ciclo de vida dos observadores. Utilizamos a anotação @Service do Spring para garantir que o serviço fosse um singleton gerenciado pelo container, simplificando o registro de observadores. Um aspecto que consideramos crítico foi a definição da granularidade das notificações - optamos por notificações em nível de pin com identificadores específicos, em vez de notificações mais genéricas, para permitir um tratamento mais preciso pelos observadores.
 
 ---
 
@@ -172,3 +174,5 @@ public class FeaturedPinDecorator extends PinDecorator {
   }
 }
 ```
+
+Na implementação do padrão Decorator para estender as funcionalidades visuais dos pins, encontramos desafios relacionados à composição de múltiplos decoradores. O principal foi garantir que a ordem de aplicação dos decoradores mantivesse a integridade do HTML gerado. Como cada decorador manipula diretamente a estrutura do markup, tivemos que ser cuidadosos com a sequência de substituições de strings. Em uma próxima iteração, estamos considerando migrar para uma abordagem baseada em componentes com estrutura em árvore, que seria mais adequada para representar estruturas de UI aninhadas.
