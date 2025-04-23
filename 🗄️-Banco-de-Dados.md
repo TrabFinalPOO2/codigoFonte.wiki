@@ -79,9 +79,13 @@ O projeto utiliza o H2 Database como sistema gerenciador de banco de dados, uma 
 _**Características do H2 Database:**_
 
 > **Banco de dados em memória:** Ideal para desenvolvimento e testes, com opção de persistência em arquivo quando necessário
+
 > **Compatibilidade JDBC:** Completa integração com Java e frameworks como Hibernate/JPA
+
 > **Console web embutido:** Facilita a visualização e manipulação de dados durante o desenvolvimento
+
 > **Baixo footprint:** Consumo mínimo de recursos, ideal para ambiente de desenvolvimento
+
 > **Suporte a SQL padrão:** Implementação completa de SQL, incluindo subqueries, joins e transações
 
 _**Motivação para a escolha:**_
@@ -89,4 +93,5 @@ _**Motivação para a escolha:**_
 > A escolha do H2 Database foi motivada principalmente pela agilidade que proporciona ao ciclo de desenvolvimento. Por ser um banco de dados embutido, elimina a necessidade de instalação e configuração de servidores externos, permitindo que cada desenvolvedor trabalhe com uma instância isolada do banco. Sua capacidade de inicializar com dados de teste pré-definidos e a compatibilidade total com JPA/Hibernate também foram fatores decisivos para sua adoção.
 
 Para ambiente de produção, a estrutura do projeto permite uma migração relativamente simples para SGBDs como PostgreSQL ou MySQL, bastando alterar as configurações de conexão sem modificar significativamente o código da aplicação, graças à abstração fornecida pelo Hibernate.
+
 ---
