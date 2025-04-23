@@ -15,7 +15,6 @@ Ao combinar Spring Boot e Hibernate, conseguimos um ambiente de desenvolvimento 
 ## 📌 Exemplo de Código  
 
 ```javascript
-// Controller Spring Boot para gerenciar operações de Pins
 @RestController
 @RequestMapping("/api/pins")
 public class PinController {
@@ -36,7 +35,6 @@ public class PinController {
         
         List<Pin> pins = pinService.getAllPins();
         
-        // Aplicação do padrão Strategy para ordenação
         if (sortBy != null) {
             SortingStrategy strategy = null;
             if ("date".equals(sortBy)) {
@@ -66,7 +64,6 @@ public class PinController {
         
         Pin savedPin = pinService.savePin(newPin);
         
-        // Notificação usando o padrão Observer
         notificationService.notifyObservers("Pin criado", savedPin.getId());
         
         return ResponseEntity.status(HttpStatus.CREATED).body(savedPin);
