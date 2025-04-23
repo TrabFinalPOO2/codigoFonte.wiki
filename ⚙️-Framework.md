@@ -97,7 +97,7 @@ public abstract class Pin {
 ```
 ---
 
-## 📌 
+## 📌 Vantagens e Desvantagens
 
 > 1. Vantagens:
 
@@ -111,15 +111,17 @@ public abstract class Pin {
 
 5. **Comunidade Ativa:** Amplo suporte da comunidade, documentação extensa e inúmeras soluções para problemas comuns.
 
-6. **Escalabilidade: **Facilidade para evoluir a aplicação de monolítica para microserviços.
+6. **Escalabilidade:** Facilidade para evoluir a aplicação de monolítica para microserviços.
+
+***
 
 > 2. Desvantagens:
 
 1. **Curva de Aprendizado:** Para iniciantes, o ecossistema Spring pode parecer complexo inicialmente.
 
-2. **Overhead para Aplicações Simples: **Em aplicações pequenas, o framework pode trazer mais complexidade do que o necessário.
+2. **Overhead para Aplicações Simples:** Em aplicações pequenas, o framework pode trazer mais complexidade do que o necessário.
 
-3. **Configurações em XML ou Anotações: **Dependendo do projeto, pode haver sobrecarga de configurações.
+3. **Configurações em XML ou Anotações:** Dependendo do projeto, pode haver sobrecarga de configurações.
 
 4. **Possíveis Problemas de Performance com Hibernate:** Em consultas complexas, o ORM pode gerar SQL sub-ótimo se não for bem configurado.
 
