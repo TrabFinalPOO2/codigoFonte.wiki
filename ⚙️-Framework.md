@@ -97,15 +97,32 @@ public abstract class Pin {
 ```
 ---
 
-## 📌 Vantagens e Desvantagens  
+## 📌 
 
 > 1. Vantagens:
 
-Produtividade: O Spring Boot reduz significativamente o tempo de configuração e desenvolvimento através de convenções e configuração automática.
-Ecossistema Completo: Acesso a módulos integrados para segurança, testes, acesso a dados, entre outros.
-Injeção de Dependências: Facilita a aplicação de padrões de projeto e princípios SOLID através do gerenciamento de dependências.
-Mapeamento Objeto-Relacional: O Hibernate simplifica as operações de persistência, eliminando a necessidade de escrever código SQL manualmente.
-Comunidade Ativa: Amplo suporte da comunidade, documentação extensa e inúmeras soluções para problemas comuns.
-Escalabilidade: Facilidade para evoluir a aplicação de monolítica para microserviços.
+1. **Produtividade:** O Spring Boot reduz significativamente o tempo de configuração e desenvolvimento através de convenções e configuração automática.
+
+2. **Ecossistema Completo:** Acesso a módulos integrados para segurança, testes, acesso a dados, entre outros.
+
+3. **Injeção de Dependências:** Facilita a aplicação de padrões de projeto e princípios SOLID através do gerenciamento de dependências.
+
+4. **Mapeamento Objeto-Relacional:** O Hibernate simplifica as operações de persistência, eliminando a necessidade de escrever código SQL manualmente.
+
+5. **Comunidade Ativa:** Amplo suporte da comunidade, documentação extensa e inúmeras soluções para problemas comuns.
+
+6. **Escalabilidade: **Facilidade para evoluir a aplicação de monolítica para microserviços.
+
+> 2. Desvantagens:
+
+1. **Curva de Aprendizado:** Para iniciantes, o ecossistema Spring pode parecer complexo inicialmente.
+
+2. **Overhead para Aplicações Simples: **Em aplicações pequenas, o framework pode trazer mais complexidade do que o necessário.
+
+3. **Configurações em XML ou Anotações: **Dependendo do projeto, pode haver sobrecarga de configurações.
+
+4. **Possíveis Problemas de Performance com Hibernate:** Em consultas complexas, o ORM pode gerar SQL sub-ótimo se não for bem configurado.
+
+5. **Atualizações de Versão:** Mudanças entre versões principais podem exigir refatorações significativas.
 
 ---
