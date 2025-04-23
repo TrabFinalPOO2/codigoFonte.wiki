@@ -29,7 +29,6 @@
 Aplicado na separação de responsabilidades entre classes como PinFactory e as estratégias de ordenação.
 
 ```javascript
-// Classe com responsabilidade única de criar diferentes tipos de pins
 public class PinFactory {
     public Pin createPin(String type, String title, String description, String url, Long userId) {
         switch (type.toLowerCase()) {
@@ -52,13 +51,11 @@ Em nossa implementação do Princípio de Responsabilidade Única, buscamos isol
 Aplicado nas estratégias de ordenação e nos decoradores de pins.
 
 ```javascript
-// Interface que permite adicionar novas estratégias sem modificar código existente
 public interface SortingStrategy {
   <T> List<T> sort(List<T> items);
   String getDescription();
 }
 
-// Nova estratégia pode ser adicionada sem modificar o cliente que utiliza SortingStrategy
 public class PopularityStrategy implements SortingStrategy {
   @Override
   public <T> List<T> sort(List<T> items) {
@@ -84,7 +81,6 @@ Ao aplicar o Princípio Aberto/Fechado com o padrão Strategy, enfrentamos o des
 Aplicado na hierarquia de classes Pin, ImagePin, VideoPin e ArticlePin.
 
 ```javascript
-// Classe base Pin com comportamento comum
 public abstract class Pin {
     private Long id;
     private String title;
@@ -93,7 +89,6 @@ public abstract class Pin {
     private int likes;
     private Long userId;
     
-    // Comportamento comum a todos os pins
     public void incrementLikes() {
         this.likes++;
     }
@@ -101,7 +96,6 @@ public abstract class Pin {
     // Getters e setters
 }
 
-// Subclasse que respeita o contrato da classe base
 public class ImagePin extends Pin {
     private String imageUrl;
     
@@ -125,7 +119,6 @@ A aplicação do Princípio de Substituição de Liskov na hierarquia de pins fo
 Aplicado no uso de interfaces para desacoplar componentes de alto e baixo nível.
 
 ```javascript
-// Interface que define o contrato para observadores de pins
 public interface PinObserver {
   void update(String message, Long pinId);
 }
@@ -162,13 +155,11 @@ public class ActivityLogObserver implements PinObserver {
   
   @Override
   public void update(String message, Long pinId) {
-    // Interage apenas com seus próprios membros e parâmetros recebidos
     String logEntry = LocalDateTime.now() + " - Pin #" + pinId + ": " + message;
     activityLog.add(logEntry);
     System.out.println("Log registrado: " + logEntry);
   }
   
-  // Não expõe a estrutura interna, apenas fornece o necessário
   public List<String> getRecentActivities() {
     int size = activityLog.size();
     return activityLog.subList(Math.max(0, size - 10), size);
