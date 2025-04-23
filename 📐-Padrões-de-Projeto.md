@@ -36,7 +36,6 @@ public class ConfigurationManager {
   private boolean debugMode;
   
   private ConfigurationManager() {
-    // Configurações padrão
     this.appName = "Pinboard";
     this.version = "1.0.0";
     this.debugMode = false;
