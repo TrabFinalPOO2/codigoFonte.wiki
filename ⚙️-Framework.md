@@ -6,7 +6,7 @@ O projeto utiliza o Spring Boot como framework principal, integrado com Hibernat
 
 ## 📌 Motivação para a Escolha  
 
-A escolha pelo Spring Boot foi motivada por sua capacidade de simplificar significativamente o desenvolvimento de aplicações Java, oferecendo uma estrutura completa e opiniativa para a criação de aplicações web e APIs RESTful. O Hibernate, como implementação JPA, foi selecionado para facilitar o mapeamento entre o modelo de objetos do domínio e o banco de dados relacional, reduzindo consideravelmente o código boilerplate necessário para operações de persistência.
+A escolha pelo Spring Boot foi motivada por sua capacidade de simplificar significativamente o desenvolvimento de aplicações Java, oferecendo uma estrutura completa e opinativa para a criação de aplicações web. O Hibernate, como implementação JPA, foi selecionado para facilitar o mapeamento entre o modelo de objetos do domínio e o banco de dados relacional, reduzindo consideravelmente o código boilerplate necessário para operações de persistência.
 
 Ao combinar Spring Boot e Hibernate, conseguimos um ambiente de desenvolvimento produtivo que nos permitiu focar mais nas regras de negócio e menos em configurações de infraestrutura. Esta stack tecnológica também foi escolhida considerando a experiência prévia da equipe e a robusta comunidade de suporte disponível para ambas as tecnologias.
 
