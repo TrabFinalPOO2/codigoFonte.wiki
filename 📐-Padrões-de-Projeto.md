@@ -55,27 +55,37 @@ Em nossa implementação do padrão Singleton no ConfigurationManager, optamos p
 
 ---
 
-### 📖 Padrão: Factory
+### 📖 Padrão: Factory (para Criação de Layouts)
 
-Implementado na classe PinFactory para criar diferentes tipos de pins sem expor os detalhes de implementação.
+Implementado nas classes `BoardLayoutFactory` e `LayoutFactory` para criar diferentes tipos de layouts (grid, lista e masonry) sem expor os detalhes de implementação.
 
 ```javascript
-public class PinFactory {
-    public Pin createPin(String type, String title, String description, String url, Long userId) {
-        switch (type.toLowerCase()) {
-            case "image":
-                return new ImagePin(title, description, url, userId);
-            case "video":
-                return new VideoPin(title, description, url, userId);
-            case "article":
-                return new ArticlePin(title, description, url, userId);
-            default:
-                throw new IllegalArgumentException("Tipo de pin não suportado: " + type);
-        }
-    }
+public class BoardLayoutFactory {
+
+  public static BoardLayout createLayout(String type) {
+    return switch (type.toLowerCase()) {
+      case "grid" -> new BoardGridLayout();
+      case "list" -> new BoardListLayout();
+      case "masonry" -> new BoardMasonryLayout();
+      default -> new BoardGridLayout(); // Layout padrão
+    };
+  }
+}
+
+public class LayoutFactory {
+
+  public static PinLayout createLayout(String type) {
+    return switch (type.toLowerCase()) {
+      case "grid" -> new GridLayout();
+      case "list" -> new ListLayout();
+      case "masonry" -> new MasonryLayout();
+      default -> new GridLayout(); // Layout padrão
+    };
+  }
 }
 ```
-Ao implementar o padrão Factory para os pins, enfrentamos o desafio de manter a flexibilidade para adicionar novos tipos de pins no futuro sem modificar o código existente. Nossa solução atual com switch pode ser melhorada em versões futuras, possivelmente utilizando reflexão ou um registro de criadores para reduzir o acoplamento. Entretanto, a abordagem atual ofereceu um bom equilíbrio entre simplicidade e extensibilidade para os três tipos de pins que inicialmente identificamos como necessários.
+
+Ao implementar o padrão Factory para os layouts, enfrentamos o desafio de manter a flexibilidade para diferentes tipos de exibição (grid, lista e masonry). Nossa solução atual com switch oferece um bom equilíbrio entre simplicidade e extensibilidade, permitindo fácil adição de novos layouts no futuro. Embora a abordagem com switch seja eficiente para os casos atuais, podemos considerar em versões futuras a implementação de um sistema baseado em registro ou reflexão para reduzir ainda mais o acoplamento e facilitar a extensão do sistema.
 
 ---
 
