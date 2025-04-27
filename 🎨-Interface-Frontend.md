@@ -327,3 +327,62 @@ A página de detalhes do pin é uma das principais interfaces do sistema, aprese
 ![Detalhe_Pins_Parte_1](https://github.com/user-attachments/assets/bb0ad8d1-c56c-4e87-bfba-bb60ae30f8e5)
 ![Detalhe_Pins_Parte_2](https://github.com/user-attachments/assets/116f7662-4be3-4dc7-bc69-94f1b943a219)
 
+# 👤 Visualização de Perfil 
+
+## 🖼️ Cabeçalho do Perfil
+✔️ 📸 Foto do perfil  
+✔️ 🏷️ Nome de usuário  
+✔️ 📝 Biografia (se disponível)  
+
+## 📊 Estatísticas do Usuário
+✔️ 📋 Contagem de boards  
+✔️ 📌 Contagem de pins  
+✔️ 👥 Seguidores  
+✔️ ➕ Seguindo  
+
+## 🗂️ Sistema de Navegação em Guias
+Alterna entre visualizações:
+- 📌 **Pins**: Criados pelo usuário  
+- 💾 **Salvos**: Pins salvos pelo usuário  
+- ⭐ **Favoritos**: Pins favoritados  
+- 📋 **Boards**: Coleções organizadas  
+
+## 🔘 Botões de Interação
+✔️ ➕ Seguir (para outros usuários)  
+✔️ ✏️ Editar (para o próprio perfil)  
+
+![Vizualizar_Perfil](https://github.com/user-attachments/assets/758e2ab5-b8e7-4688-ba1b-440feb92bc71)
+
+---
+
+# ✏️ Edição de Perfil 
+
+## 📝 Formulário de Edição
+✔️ ✏️ Modificar nome de usuário  
+✔️ 📝 Adicionar/editar biografia  
+✔️ 🖼️ Definir URL da imagem de perfil  
+
+## 👀 Prévia em Tempo Real
+✔️ Visualização instantânea das alterações  
+
+## 🔒 Acesso Adicional
+✔️ 🔑 Link para alteração de senha  
+
+![Editar_Perfil](https://github.com/user-attachments/assets/214240b5-d16b-46e4-acf2-89d281ec8b6f)
+
+---
+
+# 🔐 Alteração de Senha 
+
+## 🔒 Campos Obrigatórios
+✔️ 🔏 Senha atual  
+✔️ 🆕 Nova senha  
+✔️ ✅ Confirmação da nova senha  
+
+## 🛡️ Orientações de Segurança
+✔️ 💡 Dicas para senha forte  
+✔️ ⚠️ Mensagens de validação em tempo real  
+
+![Mudar_Senha](https://github.com/user-attachments/assets/77d05060-8777-491d-a527-ecc5350dc967)
+
+
