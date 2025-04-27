@@ -179,21 +179,15 @@ A aplicação da Lei de Demeter nos fez repensar várias partes do código onde 
 
 
 ```javascript
-public abstract class PinDecorator implements PinComponent {
-  protected PinComponent decoratedPin;
-
-  public PinDecorator(PinComponent decoratedPin) {
-    this.decoratedPin = decoratedPin;
+// Método que utiliza o padrão Factory para criar um layout para exibição de pins
+  public String renderBoardLayout(String layoutType, Board board) {
+    PinLayout layout = LayoutFactory.createLayout(layoutType);
+    return layout.renderWithPins(board.getPins(), board.getId());
   }
 
-  @Override
-  public String render() {
-    return decoratedPin.render();
+// Método original para retrocompatibilidade
+  public String renderBoardLayout(String layoutType) {
+    PinLayout layout = LayoutFactory.createLayout(layoutType);
+    return layout.render();
   }
-
-  @Override
-  public int getLikes() {
-    return decoratedPin.getLikes();
-  }
-}
 ```
