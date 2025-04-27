@@ -26,6 +26,7 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 
 
 ![favicon-96x96](https://github.com/user-attachments/assets/61a2a1ff-164b-42e4-bea7-0e02184bf84b)
+![apple-touch-icon](https://github.com/user-attachments/assets/64fab69f-9288-4c8d-b743-5d2a4b9000a2)
 
 # **🌟 Pinboard: Inspire-se, organize e descubra o que te encanta! 🌟**  
 
