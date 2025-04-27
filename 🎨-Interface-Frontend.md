@@ -12,34 +12,37 @@ O frontend da aplicação foi desenvolvido utilizando as seguintes tecnologias:
 
 # 🖥️ Estrutura das Telas
 
-# 🏠 Página Principal 
+# 🏠 Página Inicial (home.html)
 
-A página principal apresenta uma grade de pins em estilo masonry (similar ao Pinterest) com as seguintes características:
+## 🚀 Hero Section
+✔️ 📝 Descrição do aplicativo  
+✔️ 🔘 Botões de ação rápida:
+   - 🔍 Explorar
+   - ➕ Criar Pin
+   - 👤 Meu Perfil
 
-## 🎛️ Barra Superior
-✔️ Alternar entre visualização de "Todos" os pins ou apenas os "Seguindo"  
-✔️ Opções de ordenação:  
-   - ⏱️ Por data (mais recentes)  
-   - 🔥 Por popularidade  
+## 🖼️ Grid de Imagens (apenas desktop)
+✔️ 🎨 Imagens modelo para inspiração  
+✔️ 💡 Dicas visuais para novos usuários  
 
-## 📊 Grid de Pins
-✔️ Organizado em colunas responsivas  
-✔️ Adapta-se à largura da tela  
+## ⭐ Pins em Destaque
+✔️ 🏷️ Implementado com padrão **Decorator**  
+✔️ 📌 Pins selecionados pela equipe  
+✔️ 🔥 Conteúdo premium destacado  
 
-## 🃏 Cards de Pins
-Cada card contém:
-✔️ 🖼️ Imagem principal  
-✔️ 📝 Título e descrição  
-✔️ 🏷️ Badge de destaque (para pins em destaque)  
-✔️ 👤 Informações do autor (avatar e nome)  
-✔️ 💖 Contador de likes  
-✔️ 🔘 Botões de ação:  
-   - 💾 Salvar  
-   - 👍 Curtir  
-   - ⋮ Menu de opções  
+## 🔍 Descobrir Pins (Feed Principal)
+✔️ 🔀 Ordenação com padrão **Strategy**:
+   - ⏱️ Mais recentes
+   - 🔥 Mais populares
+✔️ 🧱 Layout Masonry Grid responsivo  
+✔️ ❤️ Botões de interação rápida (like/save)  
+
+![Página Inicial](link_imagem)
 
 ![Pagina_Inicial_Parte_1](https://github.com/user-attachments/assets/b648f428-3277-404f-9780-9330d0dde63f)
 ![Pagina_Inicial_Parte_2](https://github.com/user-attachments/assets/144594a6-11e7-417d-a876-5936b5dcceaf)
+
+---
 
 ### 📲 Tela de Login
 A tela de login apresenta um formulário simples e intuitivo para acesso à plataforma:
@@ -152,6 +155,34 @@ Exibe detalhes completos de um board específico:
    - Para usuários: Navegação da conta 👤
 
 ![Rodape](https://github.com/user-attachments/assets/5d2134fc-e750-4192-9182-224f835d0b52)
+
+# 🏠 Página Principal 
+
+A página principal apresenta uma grade de pins em estilo masonry (similar ao Pinterest) com as seguintes características:
+
+## 🎛️ Barra Superior
+✔️ Alternar entre visualização de "Todos" os pins ou apenas os "Seguindo"  
+✔️ Opções de ordenação:  
+   - ⏱️ Por data (mais recentes)  
+   - 🔥 Por popularidade  
+
+## 📊 Grid de Pins
+✔️ Organizado em colunas responsivas  
+✔️ Adapta-se à largura da tela  
+
+## 🃏 Cards de Pins
+Cada card contém:
+✔️ 🖼️ Imagem principal  
+✔️ 📝 Título e descrição  
+✔️ 🏷️ Badge de destaque (para pins em destaque)  
+✔️ 👤 Informações do autor (avatar e nome)  
+✔️ 💖 Contador de likes  
+✔️ 🔘 Botões de ação:  
+   - 💾 Salvar  
+   - 👍 Curtir  
+   - ⋮ Menu de opções 
+ 
+![Pin_Pagina_Inicial](https://github.com/user-attachments/assets/28aef960-2bdf-4bb5-9ddd-7be55de6422e)
 
 # 🆕 Página de Criação 
 
@@ -357,4 +388,53 @@ Alterna entre visualizações:
 
 ![Mudar_Senha](https://github.com/user-attachments/assets/77d05060-8777-491d-a527-ecc5350dc967)
 
+# ℹ️ Página Sobre 
+
+## 📝 Informações Gerais
+✔️ 🏷️ Nome: Pinboard  
+✔️ 🔢 Versão: 2.0  
+✔️ 📅 Data de lançamento  
+
+## 🏗️ Padrões de Projeto Implementados
+✔️ 🏰 **Singleton**:
+   - Gerenciamento de configurações globais
+✔️ 👀 **Observer**:
+   - Sistema de notificações
+   - Registro de atividades
+✔️ 🏭 **Factory**:
+   - Criação de layouts diversos
+✔️ 🎁 **Decorator**:
+   - Adição dinâmica de recursos
+✔️ 🧠 **Strategy**:
+   - Algoritmos intercambiáveis
+
+## 🗃️ Banco de Dados
+✔️ 🎯 Tecnologia: H2 Database  
+✔️ ⚡ Desempenho otimizado  
+✔️ 🔄 Persistência de dados  
+
+![Sobre_Parte_1](https://github.com/user-attachments/assets/8c31daed-ab5e-4858-a57b-6eab59418007)
+![Sobre_Parte_2](https://github.com/user-attachments/assets/7e1f0065-f9e0-4656-953a-005befad88ac)
+![Sobre_Parte_3](https://github.com/user-attachments/assets/58158a3c-5aa8-4da4-8861-4ceb56545450)
+![Sobre_Parte_4](https://github.com/user-attachments/assets/5f4991a5-6d11-413d-863a-02b6e8e8fa30)
+
+---
+
+# 🔔 Página de Atividades 
+
+## 📜 Log de Atividades
+✔️ 📅 Lista cronológica de ações  
+✔️ 👤 Identificação do usuário  
+✔️ ⏱️ Carimbo de tempo  
+
+## 🧩 Explicação do Padrão Observer
+✔️ 🎯 Objetivo: Notificação de eventos  
+✔️ ⚙️ Implementação:
+   - Sistema de publish/subscribe
+   - Atualizações em tempo real
+✔️ 💡 Benefícios:
+   - Baixo acoplamento
+   - Extensibilidade
+
+![Atividades](https://github.com/user-attachments/assets/64ec7494-3872-4d83-97a0-d5b4273f0c11)
 
