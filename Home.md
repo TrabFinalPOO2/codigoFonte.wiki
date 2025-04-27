@@ -27,7 +27,7 @@ Adicione abaixo alguns prints das telas do sistema para ilustrar as funcionalida
 
 
 ```
-![Página Incial](wiki-images/Pagina_Inicial.png)
+![Página Incial](https://github.com//TrabFinalPOO2/wiki-images/Pagina_Inicial.png)
 
 ```
 
