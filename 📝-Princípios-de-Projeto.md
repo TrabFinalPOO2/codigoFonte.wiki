@@ -176,3 +176,24 @@ public class ActivityLogObserver implements PinObserver {
 }
 ```
 A aplicação da Lei de Demeter nos fez repensar várias partes do código onde tínhamos longas cadeias de chamadas de método. Percebemos que isso criava um acoplamento excessivo e tornava o código frágil a mudanças. Ao reestruturar para respeitar a Lei de Demeter, obtivemos um código mais resiliente e fácil de manter, embora às vezes isso tenha exigido a criação de métodos adicionais para encapsular comportamentos.
+
+javascript
+```
+public abstract class PinDecorator implements PinComponent {
+  protected PinComponent decoratedPin;
+
+  public PinDecorator(PinComponent decoratedPin) {
+    this.decoratedPin = decoratedPin;
+  }
+
+  @Override
+  public String render() {
+    return decoratedPin.render();
+  }
+
+  @Override
+  public int getLikes() {
+    return decoratedPin.getLikes();
+  }
+}
+```
