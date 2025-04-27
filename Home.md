@@ -26,11 +26,11 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 Adicione abaixo alguns prints das telas do sistema para ilustrar as funcionalidades.
 
 
-```
+
 ![Página Incial](https://github.com/TrabFinalPOO2/codigoFonte/wiki-images/Pagina_Inicial.png)
 
 <img src="[nome-da-imagem.jpg](https://github.com/TrabFinalPOO2/codigoFonte/wiki-images/Pagina_Inicial.png)" alt="Descrição" width="200">
 
-```
+
 
 ---
