@@ -1,6 +1,4 @@
-Aqui está o texto formatado em Markdown:
 
-```markdown
 ## 📌 Tecnologias Utilizadas
 O frontend da aplicação foi desenvolvido utilizando as seguintes tecnologias:
 
