@@ -26,7 +26,7 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 
 ![web-app-manifest-512x512](https://github.com/user-attachments/assets/37129508-d028-4f8d-8951-a4aaa0e8a80d)
 
-# **🌟 Pinboard: Inspire-se, organize e descubra o que te encanta! 🌟**  
+## **🌟 Pinboard: Inspire-se, organize e descubra o que te encanta! 🌟**  
 
 ### **📌 Colecione ideias incríveis**  
 ### **🎨 Organize seus favoritos**  
