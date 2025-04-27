@@ -27,9 +27,7 @@ Adicione abaixo alguns prints das telas do sistema para ilustrar as funcionalida
 
 
 ```
-!
-![Pagina_Inicial](https://github.com/user-attachments/assets/883b5d69-4be0-472e-a737-2cde5001ffa0)
-[Pagina_Inicial](https://github.com/user-attachments/assets/bf5759a0-9357-4eb2-a244-b913b68cf0ae.jpg)
+
 ```
 
 ---
