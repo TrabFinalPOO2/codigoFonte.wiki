@@ -20,6 +20,9 @@ A tela de login apresenta um formulário simples e intuitivo para acesso à plat
 - Link para cadastro de novos usuários
 - Sistema de alertas para feedback (sucesso/erro)
 
+![Tela_Login](https://github.com/user-attachments/assets/66f33544-cdd5-4ced-ae86-0d074a2b71a1)
+
+
 #### Tela de Cadastro
 O formulário de cadastro coleta informações essenciais para criar uma nova conta:
 
