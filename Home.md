@@ -22,14 +22,8 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 
 ---
 
-## 📸 Prints das Telas  
-Adicione abaixo alguns prints das telas do sistema para ilustrar as funcionalidades.
+## 📸 Print da Página Inicial
 
-
-
-![Página Incial](https://github.com/TrabFinalPOO2/codigoFonte/wiki-images/Pagina_Inicial.png)
-
-<img src="[nome-da-imagem.jpg](https://github.com/TrabFinalPOO2/codigoFonte/wiki-images/Pagina_Inicial.png)" alt="Descrição" width="200">
 
 ![Pagina_Inicial](https://github.com/user-attachments/assets/6f6e7b42-c051-4dc3-b403-baa68833f715)
 
