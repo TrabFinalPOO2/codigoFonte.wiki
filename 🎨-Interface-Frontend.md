@@ -79,3 +79,57 @@ Exibe detalhes completos de um board específico:
 - Listagem dos pins pertencentes ao board
 
 ![Visualizar_Board](https://github.com/user-attachments/assets/46c2bd4f-c83f-446c-b328-04ac03635bc7)
+
+#### Navegação (Navbar)
+
+- Barra de navegação fixa (`sticky-top`) com os seguintes elementos:
+  - Logo do **Pinboard** com ícone de _thumbtack_
+  - Menu de navegação principal com links para:
+    - Início
+    - Pins
+    - Boards
+    - Atividades
+    - Sobre
+  - Campo de busca integrado
+  - Área de usuário com dropdown de navegação (quando autenticado)
+  - Botões de **Login** e **Cadastro** (quando não autenticado)
+
+---
+
+#### Conteúdo Principal
+
+- Área de conteúdo dinâmico (injetada pelo **Thymeleaf** conforme a página acessada)
+- Estrutura baseada no sistema de _grid_ do **Bootstrap** para layout responsivo
+- Utilização de componentes:
+  - Cards
+  - Alertas
+  - Botões (seguindo um _design system_ consistente)
+
+### Páginas específicas incluem:
+- **Páginas legais**:
+  - Termos de Uso
+  - Política de Privacidade
+- **Páginas de autenticação**:
+  - Login/Registro
+- **Páginas de conteúdo do usuário**:
+  - Perfil
+  - Pins
+  - Boards
+
+---
+
+#### Rodapé (Footer)
+
+Rodapé personalizado dividido em **três colunas**:
+
+1. **Informações da marca**:
+   - Logo
+   - Copyright
+
+2. **Links úteis** (organizados em duas seções):
+   - **Explore**
+   - **Sobre**
+
+3. **Área de acesso**:
+   - Para visitantes: **Login/Cadastro**
+   - Para usuários autenticados: Navegação da conta
