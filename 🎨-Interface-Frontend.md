@@ -12,7 +12,34 @@ O frontend da aplicação foi desenvolvido utilizando as seguintes tecnologias:
 
 # 🖥️ Estrutura das Telas
 
-## 🔐 Sistema de Autenticação
+# 🏠 Página Principal 
+
+A página principal apresenta uma grade de pins em estilo masonry (similar ao Pinterest) com as seguintes características:
+
+## 🎛️ Barra Superior
+✔️ Alternar entre visualização de "Todos" os pins ou apenas os "Seguindo"  
+✔️ Opções de ordenação:  
+   - ⏱️ Por data (mais recentes)  
+   - 🔥 Por popularidade  
+
+## 📊 Grid de Pins
+✔️ Organizado em colunas responsivas  
+✔️ Adapta-se à largura da tela  
+
+## 🃏 Cards de Pins
+Cada card contém:
+✔️ 🖼️ Imagem principal  
+✔️ 📝 Título e descrição  
+✔️ 🏷️ Badge de destaque (para pins em destaque)  
+✔️ 👤 Informações do autor (avatar e nome)  
+✔️ 💖 Contador de likes  
+✔️ 🔘 Botões de ação:  
+   - 💾 Salvar  
+   - 👍 Curtir  
+   - ⋮ Menu de opções  
+
+![Pagina_Inicial_Parte_1](https://github.com/user-attachments/assets/b648f428-3277-404f-9780-9330d0dde63f)
+![Pagina_Inicial_Parte_2](https://github.com/user-attachments/assets/144594a6-11e7-417d-a876-5936b5dcceaf)
 
 ### 📲 Tela de Login
 A tela de login apresenta um formulário simples e intuitivo para acesso à plataforma:
