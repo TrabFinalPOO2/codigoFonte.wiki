@@ -236,3 +236,26 @@ public class ActivityLogObserver implements PinObserver {
     return activityLog.subList(Math.max(0, size - 10), size);
   }
 ```
+
+```javascript
+public interface SortingStrategy {
+  <T> List<T> sort(List<T> items);
+  String getDescription();
+}
+
+public class PopularityStrategy implements SortingStrategy;
+
+public class PinService {
+
+private SortingStrategy sortingStrategy
+
+public void setSortingStrategy(SortingStrategy sortingStrategy) {
+    this.sortingStrategy = sortingStrategy;
+  }
+
+  public List<Pin> getAllPins() {
+    List<Pin> pins = pinRepository.findAll();
+    if (sortingStrategy != null)  return sortingStrategy.sort(pins);
+    return pins;
+  }
+```
