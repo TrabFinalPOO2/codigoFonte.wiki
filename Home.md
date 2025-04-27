@@ -22,8 +22,7 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 
 ---
 
-## 📸 Print da Página Inicial
-
+## 📸 Logo
 
 ![Pagina_Inicial](https://github.com/user-attachments/assets/6f6e7b42-c051-4dc3-b403-baa68833f715)
 
