@@ -25,8 +25,9 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 ## 📸 Prints das Telas  
 Adicione abaixo alguns prints das telas do sistema para ilustrar as funcionalidades.
 
+
 ```
-![Descrição da imagem]("C:\Users\aless\Downloads\Prints_Interface\Pagina_Inicial.png")
+![Pagina_Inicial](https://github.com/user-attachments/assets/bf5759a0-9357-4eb2-a244-b913b68cf0ae)
 ```
 
 ---
