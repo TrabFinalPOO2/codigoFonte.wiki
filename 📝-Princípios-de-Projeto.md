@@ -29,19 +29,28 @@
 Aplicado na separação de responsabilidades entre classes como PinFactory e as estratégias de ordenação.
 
 ```javascript
-public class PinFactory {
-    public Pin createPin(String type, String title, String description, String url, Long userId) {
-        switch (type.toLowerCase()) {
-            case "image":
-                return new ImagePin(title, description, url, userId);
-            case "video":
-                return new VideoPin(title, description, url, userId);
-            case "article":
-                return new ArticlePin(title, description, url, userId);
-            default:
-                throw new IllegalArgumentException("Tipo de pin não suportado: " + type);
-        }
-    }
+public class BoardLayoutFactory {
+
+  public static BoardLayout createLayout(String type) {
+    return switch (type.toLowerCase()) {
+      case "grid" -> new BoardGridLayout();
+      case "list" -> new BoardListLayout();
+      case "masonry" -> new BoardMasonryLayout();
+      default -> new BoardGridLayout(); // Layout padrão
+    };
+  }
+}
+
+public class LayoutFactory {
+
+  public static PinLayout createLayout(String type) {
+    return switch (type.toLowerCase()) {
+      case "grid" -> new GridLayout();
+      case "list" -> new ListLayout();
+      case "masonry" -> new MasonryLayout();
+      default -> new GridLayout(); // Layout padrão
+    };
+  }
 }
 ```
 Em nossa implementação do Princípio de Responsabilidade Única, buscamos isolar cada funcionalidade em classes específicas. Inicialmente, tínhamos classes com múltiplas responsabilidades, o que tornava o código confuso e difícil de manter. Ao refatorar e aplicar o SRP, conseguimos um código muito mais organizado e testável.
