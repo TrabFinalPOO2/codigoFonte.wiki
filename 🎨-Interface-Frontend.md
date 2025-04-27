@@ -1,135 +1,155 @@
+# 📌 Tecnologias Utilizadas
 
-## 📌 Tecnologias Utilizadas
 O frontend da aplicação foi desenvolvido utilizando as seguintes tecnologias:
 
-- **HTML5**: Estruturação das páginas
-- **CSS/Bootstrap**: Estilização e design responsivo
-- **JavaScript**: Interatividade e funcionalidades dinâmicas
-- **Thymeleaf**: Engine de templates para integração com backend Java
-- **FontAwesome**: Ícones utilizados na interface
+- **🛠️ HTML5**: Estruturação das páginas
+- **🎨 CSS/Bootstrap**: Estilização e design responsivo
+- **⚡ JavaScript**: Interatividade e funcionalidades dinâmicas
+- **🍃 Thymeleaf**: Engine de templates para integração com backend Java
+- **✨ FontAwesome**: Ícones utilizados na interface
 
-## 📌 Estrutura das Telas
+---
 
-### Sistema de Autenticação
+# 🖥️ Estrutura das Telas
 
-#### Tela de Login
+## 🔐 Sistema de Autenticação
+
+### 📲 Tela de Login
 A tela de login apresenta um formulário simples e intuitivo para acesso à plataforma:
 
-- Campos para email e senha com validação
-- Opção "Lembrar de mim" para sessões prolongadas
-- Link para cadastro de novos usuários
-- Sistema de alertas para feedback (sucesso/erro)
+✔️ Campos para email e senha com validação  
+✔️ Opção "Lembrar de mim" para sessões prolongadas  
+✔️ Link para cadastro de novos usuários  
+✔️ Sistema de alertas para feedback (sucesso/erro)  
 
 ![Tela_Login](https://github.com/user-attachments/assets/66f33544-cdd5-4ced-ae86-0d074a2b71a1)
 
+---
 
-#### Tela de Cadastro
+### 📝 Tela de Cadastro
 O formulário de cadastro coleta informações essenciais para criar uma nova conta:
 
-- Nome de usuário
-- Email
-- Senha (com recomendações de segurança)
-- Bio (opcional)
-- URL da imagem de perfil (opcional)
-- Aceitação dos termos de uso
+✔️ Nome de usuário  
+✔️ Email  
+✔️ Senha (com recomendações de segurança)  
+✔️ Bio (opcional)  
+✔️ URL da imagem de perfil (opcional)  
+✔️ Aceitação dos termos de uso  
 
 ![Tela_Cadastro](https://github.com/user-attachments/assets/999169ec-4b77-4e7f-9d7a-9d49eb586831)
 
-### Gerenciamento de Boards
+---
 
-#### Tela de Listagem de Boards
+## 📋 Gerenciamento de Boards
+
+### 📜 Tela de Listagem de Boards
 Exibe todos os boards disponíveis para o usuário com opções de visualização:
 
-- Três layouts disponíveis (Grade, Cascata e Lista) através do padrão Factory
-- Botão para criação de novos boards
-- Informações sobre o padrão Factory implementado na aplicação
+✔️ Três layouts disponíveis (Grade, Cascata e Lista) através do padrão Factory  
+✔️ Botão para criação de novos boards  
+✔️ Informações sobre o padrão Factory implementado na aplicação  
 
 ![Listagem_Board](https://github.com/user-attachments/assets/142b788c-4897-4d22-93aa-d1980311aa70)
 
-#### Tela de Criação de Board
+---
+
+### 🆕 Tela de Criação de Board
 Formulário para criar um novo board com os seguintes campos:
 
-- Nome
-- Descrição
-- URL da imagem de capa
-- Opção para torná-lo privado
-- Prévia em tempo real das alterações feitas
+✔️ Nome  
+✔️ Descrição  
+✔️ URL da imagem de capa  
+✔️ Opção para torná-lo privado  
+✔️ Prévia em tempo real das alterações feitas  
 
 ![Criar_Board](https://github.com/user-attachments/assets/fd5e3260-6b57-4fa6-b3e5-7b21f7e8b1de)
 
+---
 
-#### Tela de Edição de Board
+### ✏️ Tela de Edição de Board
 Similar à tela de criação, permite modificar um board existente:
 
-- Todos os campos editáveis
-- Prévia em tempo real das alterações
-- Opção para excluir o board
-- Navegação por breadcrumbs para fácil localização
+✔️ Todos os campos editáveis  
+✔️ Prévia em tempo real das alterações  
+✔️ Opção para excluir o board  
+✔️ Navegação por breadcrumbs para fácil localização  
 
 ![Editar_Board](https://github.com/user-attachments/assets/c2e0d6c8-21fd-44dd-a3f6-5e287f35968b)
 
+---
 
-#### Tela de Visualização de Board
+### 👀 Tela de Visualização de Board
 Exibe detalhes completos de um board específico:
 
-- Imagem de capa em destaque
-- Informações do board (nome, descrição, dono)
-- Opções de layout para visualizar os pins (Grid, Masonry, List)
-- Ações disponíveis para o dono do board (editar, excluir)
-- Listagem dos pins pertencentes ao board
+✔️ Imagem de capa em destaque  
+✔️ Informações do board (nome, descrição, dono)  
+✔️ Opções de layout para visualizar os pins (Grid, Masonry, List)  
+✔️ Ações disponíveis para o dono do board (editar, excluir)  
+✔️ Listagem dos pins pertencentes ao board  
 
 ![Visualizar_Board](https://github.com/user-attachments/assets/46c2bd4f-c83f-446c-b328-04ac03635bc7)
 
-#### Navegação (Navbar)
+---
 
-- Barra de navegação fixa (`sticky-top`) com os seguintes elementos:
-  - Logo do **Pinboard** com ícone de _thumbtack_
-  - Menu de navegação principal com links para:
-    - Início
-    - Pins
-    - Boards
-    - Atividades
-    - Sobre
-  - Campo de busca integrado
-  - Área de usuário com dropdown de navegação (quando autenticado)
-  - Botões de **Login** e **Cadastro** (quando não autenticado)
+## 🧭 Navegação (Navbar)
+
+**Barra de navegação fixa** (`sticky-top`) com os seguintes elementos:
+
+- **Logo** do Pinboard 📌 com ícone de thumbtack
+- **Menu principal** com links para:
+  - 🏠 Início
+  - 📌 Pins
+  - 📋 Boards
+  - 🔔 Atividades
+  - ℹ️ Sobre
+- 🔍 Campo de busca integrado
+- 👤 Área de usuário com dropdown (quando autenticado)
+- 🔑 Botões de **Login** e **Cadastro** (quando não autenticado)
+
+![Navegacao](https://github.com/user-attachments/assets/bc575e70-f46d-4927-941d-84568fde2d4c)
 
 ---
 
-#### Conteúdo Principal
+## 🖱️ Conteúdo Principal
 
-- Área de conteúdo dinâmico (injetada pelo **Thymeleaf** conforme a página acessada)
-- Estrutura baseada no sistema de _grid_ do **Bootstrap** para layout responsivo
-- Utilização de componentes:
-  - Cards
-  - Alertas
-  - Botões (seguindo um _design system_ consistente)
+**Área dinâmica** (injetada pelo Thymeleaf) com:
 
-### Páginas específicas incluem:
-- **Páginas legais**:
-  - Termos de Uso
-  - Política de Privacidade
-- **Páginas de autenticação**:
-  - Login/Registro
-- **Páginas de conteúdo do usuário**:
-  - Perfil
-  - Pins
-  - Boards
+✔️ Sistema de grid do Bootstrap para layout responsivo  
+✔️ Componentes UI consistentes:
+  - 🃏 Cards
+  - ⚠️ Alertas
+  - 🔘 Botões
+
+### Páginas específicas:
+
+#### 📜 Páginas legais
+- 📄 Termos de Uso
+- 🔒 Política de Privacidade
+
+#### 🔐 Páginas de autenticação
+- 🔑 Login/Registro
+
+#### 👤 Páginas de conteúdo do usuário
+- 🧑 Perfil
+- 📌 Pins
+- 📋 Boards
 
 ---
 
-#### Rodapé (Footer)
+## 🦶 Rodapé (Footer)
 
-Rodapé personalizado dividido em **três colunas**:
+**Rodapé personalizado** em 3 colunas:
 
-1. **Informações da marca**:
+1. **ℹ️ Informações da marca**:
    - Logo
-   - Copyright
+   - © Copyright
 
-2. **Links úteis** (organizados em duas seções):
-   - **Explore**
-   - **Sobre**
+2. **🔗 Links úteis**:
+   - **Explore** 🌍
+   - **Sobre** ℹ️
 
-3. **Área de acesso**:
+3. **🔐 Área de acesso**:
    - Para visitantes: **Login/Cadastro**
-   - Para usuários autenticados: Navegação da conta
+   - Para usuários: Navegação da conta 👤
+
+![Rodape](https://github.com/user-attachments/assets/5d2134fc-e750-4192-9182-224f835d0b52)
