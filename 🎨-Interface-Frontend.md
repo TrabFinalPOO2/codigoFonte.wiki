@@ -135,34 +135,6 @@ Exibe detalhes completos de um board específico:
 
 ![Navegacao](https://github.com/user-attachments/assets/bc575e70-f46d-4927-941d-84568fde2d4c)
 
----
-
-## 🖱️ Conteúdo Principal
-
-**Área dinâmica** (injetada pelo Thymeleaf) com:
-
-✔️ Sistema de grid do Bootstrap para layout responsivo  
-✔️ Componentes UI consistentes:
-  - 🃏 Cards
-  - ⚠️ Alertas
-  - 🔘 Botões
-
-### Páginas específicas:
-
-#### 📜 Páginas legais
-- 📄 Termos de Uso
-- 🔒 Política de Privacidade
-
-#### 🔐 Páginas de autenticação
-- 🔑 Login/Registro
-
-#### 👤 Páginas de conteúdo do usuário
-- 🧑 Perfil
-- 📌 Pins
-- 📋 Boards
-
----
-
 ## 🦶 Rodapé (Footer)
 
 **Rodapé personalizado** em 3 colunas:
