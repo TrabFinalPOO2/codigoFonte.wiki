@@ -29,6 +29,8 @@ Adicione abaixo alguns prints das telas do sistema para ilustrar as funcionalida
 ```
 ![Página Incial](https://github.com/TrabFinalPOO2/codigoFonte/wiki-images/Pagina_Inicial.png)
 
+<img src="[nome-da-imagem.jpg](https://github.com/TrabFinalPOO2/codigoFonte/wiki-images/Pagina_Inicial.png)" alt="Descrição" width="200">
+
 ```
 
 ---
