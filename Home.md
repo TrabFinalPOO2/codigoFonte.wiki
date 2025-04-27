@@ -24,8 +24,15 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 
 ## 📸 Logo
 
-![Pagina_Inicial](https://github.com/user-attachments/assets/6f6e7b42-c051-4dc3-b403-baa68833f715)
 
+![favicon-96x96](https://github.com/user-attachments/assets/61a2a1ff-164b-42e4-bea7-0e02184bf84b)
 
+# **🌟 Pinboard: Inspire-se, organize e descubra o que te encanta! 🌟**  
+
+### **📌 Colecione ideias incríveis**  
+### **🎨 Organize seus favoritos**  
+### **🔍 Descubra inspirações novas**  
+
+💡 *O lugar perfeito para guardar e explorar tudo o que você ama!*  
 
 ---
