@@ -12,7 +12,7 @@ O frontend da aplicação foi desenvolvido utilizando as seguintes tecnologias:
 
 # 🖥️ Estrutura das Telas
 
-# 🏠 Página Inicial (home.html)
+# 🏠 Página Inicial 
 
 ## 🚀 Hero Section
 ✔️ 📝 Descrição do aplicativo  
