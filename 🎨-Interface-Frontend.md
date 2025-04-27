@@ -241,3 +241,89 @@ Exibe os resultados de uma busca:
 
 ![Resultado_Busca](https://github.com/user-attachments/assets/6f779c4f-924c-4ec4-9353-b2989b02e359)
 
+# 📌 Página de Detalhes do Pin
+
+A página de detalhes do pin é uma das principais interfaces do sistema, apresentando uma estrutura bem definida e organizada:
+
+## 🧭 1. Cabeçalho e Navegação
+
+✔️ 🍞 **Breadcrumb**: Facilita a navegação hierárquica  
+   `Home > Pins > [Nome do Pin]`  
+✔️ 💬 **Sistema de Alertas**: Exibe mensagens de feedback  
+   - ✅ Sucesso  
+   - ❌ Erro  
+   - ℹ️ Informação  
+
+## 🖼️ 2. Visualização Principal
+
+✔️ 📱 **Layout Responsivo**:  
+   - 🖥️ Desktop: Distribuição em duas colunas (8-4)  
+   - 📱 Mobile: Stack vertical  
+✔️ 🖼️ **Visualização de Imagem**:  
+   - Imagem principal com alta qualidade  
+   - 🔍 Opção de ampliação  
+✔️ 🪟 **Modal de Visualização**:  
+   - 🖥️ Tela cheia  
+   - 🔍 Controles de zoom  
+
+## ℹ️ 3. Informações do Pin
+
+✔️ 📝 **Metadados**:  
+   - ✏️ Título  
+   - 📄 Descrição  
+   - 👤 Criador  
+   - 📅 Data de criação  
+   - ❤️ Contagem de likes  
+✔️ 🏆 **Badge de Destaque**:  
+   - Indicação visual para pins em destaque  
+✔️ 👤 **Perfil do Criador**:  
+   - 🖼️ Avatar  
+   - 🔗 Link para perfil  
+
+## 🔘 4. Ações Interativas
+
+✔️ 🤝 **Botões de Interação**:  
+   - ❤️ Curtir  
+   - ⭐ Favoritar  
+   - 💾 Salvar  
+   - 📋 Adicionar a Board  
+✔️ ↗️ **Menu Compartilhar**:  
+   - Opções para redes sociais  
+✔️ 🛠️ **Ações do Criador** (visíveis apenas para o criador):  
+   - ✏️ Editar  
+   - 🗑️ Excluir  
+
+## 💬 5. Seção de Comentários
+
+✔️ 📝 **Formulário de Comentário**:  
+   - Disponível para usuários logados  
+✔️ 📜 **Lista de Comentários**:  
+   - 👤 Avatar  
+   - 🏷️ Nome de usuário  
+   - 📅 Data  
+   - 🔼 Hierarquia de respostas  
+✔️ 🔄 **Interações em Comentários**:  
+   - ❤️ Curtir  
+   - ✏️ Editar (próprios)  
+   - 🗑️ Excluir (próprios)  
+
+## 🔗 6. Conteúdo Relacionado
+
+✔️ 🖼️ **Pins Relacionados**:  
+   - Grid de 4 colunas para desktop  
+   - 2 colunas para mobile  
+   - 📌 Pins similares por tema/tags  
+
+## 🪟 7. Modais
+
+✔️ 📋 **Modal de Board**:  
+   - ➕ Adicionar a board existente  
+   - 🆕 Criar novo board  
+✔️ 🖼️ **Modal de Visualização**:  
+   - 🖥️ Tela cheia  
+   - 🔍 Zoom in/out  
+   - 🔄 Rotação  
+
+![Detalhe_Pins_Parte_1](https://github.com/user-attachments/assets/bb0ad8d1-c56c-4e87-bfba-bb60ae30f8e5)
+![Detalhe_Pins_Parte_2](https://github.com/user-attachments/assets/116f7662-4be3-4dc7-bc69-94f1b943a219)
+
