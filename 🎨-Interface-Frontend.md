@@ -33,6 +33,8 @@ O formulário de cadastro coleta informações essenciais para criar uma nova co
 - URL da imagem de perfil (opcional)
 - Aceitação dos termos de uso
 
+![Tela_Cadastro](https://github.com/user-attachments/assets/999169ec-4b77-4e7f-9d7a-9d49eb586831)
+
 ### Gerenciamento de Boards
 
 #### Tela de Listagem de Boards
@@ -41,6 +43,8 @@ Exibe todos os boards disponíveis para o usuário com opções de visualizaçã
 - Três layouts disponíveis (Grade, Cascata e Lista) através do padrão Factory
 - Botão para criação de novos boards
 - Informações sobre o padrão Factory implementado na aplicação
+
+![Listagem_Board](https://github.com/user-attachments/assets/142b788c-4897-4d22-93aa-d1980311aa70)
 
 #### Tela de Criação de Board
 Formulário para criar um novo board com os seguintes campos:
@@ -51,6 +55,9 @@ Formulário para criar um novo board com os seguintes campos:
 - Opção para torná-lo privado
 - Prévia em tempo real das alterações feitas
 
+![Criar_Board](https://github.com/user-attachments/assets/fd5e3260-6b57-4fa6-b3e5-7b21f7e8b1de)
+
+
 #### Tela de Edição de Board
 Similar à tela de criação, permite modificar um board existente:
 
@@ -58,6 +65,9 @@ Similar à tela de criação, permite modificar um board existente:
 - Prévia em tempo real das alterações
 - Opção para excluir o board
 - Navegação por breadcrumbs para fácil localização
+
+![Editar_Board](https://github.com/user-attachments/assets/c2e0d6c8-21fd-44dd-a3f6-5e287f35968b)
+
 
 #### Tela de Visualização de Board
 Exibe detalhes completos de um board específico:
