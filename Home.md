@@ -26,7 +26,7 @@ Além do aspecto acadêmico, parte dos integrantes da equipe possui um interesse
 Adicione abaixo alguns prints das telas do sistema para ilustrar as funcionalidades.
 
 ```
-![Descrição da imagem](caminho/para/imagem.png)
+![Descrição da imagem]("C:\Users\aless\Downloads\Prints_Interface\Pagina_Inicial.png")
 ```
 
 ---
