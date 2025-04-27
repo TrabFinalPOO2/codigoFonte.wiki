@@ -180,3 +180,64 @@ Exibe detalhes completos de um board específico:
    - Para usuários: Navegação da conta 👤
 
 ![Rodape](https://github.com/user-attachments/assets/5d2134fc-e750-4192-9182-224f835d0b52)
+
+# 🆕 Página de Criação 
+
+Permite ao usuário criar um novo pin com:
+
+## ✍️ Formulário de Criação
+✔️ 📌 Campos para:  
+   - Título  
+   - Descrição  
+   - URL da imagem  
+✔️ ⭐ Opção de destaque (checkbox)  
+
+## 👀 Prévia em Tempo Real
+✔️ Visualização instantânea do pin  
+✔️ Atualiza conforme edição  
+
+## 💡 Dicas de Qualidade
+✔️ Recomendações para criar pins de qualidade  
+
+![Criacao_Pin](https://github.com/user-attachments/assets/fdc1d767-3ffc-4bd8-9dca-0712e17f3cf3)
+
+---
+
+# ✏️ Página de Edição 
+
+Permite editar um pin existente:
+
+## 📝 Formulário de Edição
+✔️ Campos pré-preenchidos com dados atuais  
+✔️ 🖼️ Mesmas opções da criação  
+
+## 🔄 Prévia Atualizada
+✔️ Visualização das alterações em tempo real  
+
+## ⚠️ Zona de Perigo
+✔️ 🗑️ Área destacada para exclusão do pin  
+✔️ Confirmação requerida  
+
+![Edicao_Pin_Parte_1](https://github.com/user-attachments/assets/46e1ad10-ea28-4fa2-948d-3890d5267876)
+![Edicao_Pin_Parte_2](https://github.com/user-attachments/assets/ef0a48d4-7990-494c-a7cd-6c42a1d9818e)
+
+---
+
+# 🔍 Página de Resultados de Busca
+
+Exibe os resultados de uma busca:
+
+## 🔎 Cabeçalho de Resultados
+✔️ Quantidade de pins encontrados  
+✔️ 📌 Palavra-chave pesquisada  
+
+## 📊 Grid de Pins
+✔️ Mesmo layout da página principal  
+✔️ Filtrado por resultados da busca  
+
+## 😕 Estado Vazio
+✔️ Mensagem amigável quando sem resultados  
+✔️ 💡 Sugestões de busca alternativas  
+
+![Resultado_Busca](https://github.com/user-attachments/assets/6f779c4f-924c-4ec4-9353-b2989b02e359)
+
