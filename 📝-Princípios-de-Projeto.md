@@ -278,4 +278,16 @@ public abstract class PinDecorator implements PinComponent {
     return decoratedPin.getLikes();
   }
 }
+
+public String renderPin(Pin pin) {
+    PinComponent basicPin = new BasicPin(pin.getTitle(), pin.getImageUrl(), pin.getLikes());
+
+    // Se o pin for destacado, aplica o decorator de destaque
+    if (pin.isFeatured()) basicPin = new FeaturedPinDecorator(basicPin);
+
+    // Adiciona o decorator de compartilhamento social em todos os pins
+    basicPin = new SocialSharingDecorator(basicPin);
+
+    return basicPin.render();
+  }
 ```
