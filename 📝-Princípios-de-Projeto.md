@@ -259,3 +259,23 @@ public void setSortingStrategy(SortingStrategy sortingStrategy) {
     return pins;
   }
 ```
+
+```java
+public abstract class PinDecorator implements PinComponent {
+  protected PinComponent decoratedPin;
+
+  public PinDecorator(PinComponent decoratedPin) {
+    this.decoratedPin = decoratedPin;
+  }
+
+  @Override
+  public String render() {
+    return decoratedPin.render();
+  }
+
+  @Override
+  public int getLikes() {
+    return decoratedPin.getLikes();
+  }
+}
+```
