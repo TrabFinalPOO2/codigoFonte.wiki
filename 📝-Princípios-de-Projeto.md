@@ -260,7 +260,7 @@ public void setSortingStrategy(SortingStrategy sortingStrategy) {
   }
 ```
 
-```java
+```javascript
 @Override
   public void update(String message, Long pinId) {
     String logEntry = LocalDateTime.now() + " - Pin #" + pinId + ": " + message;
@@ -269,7 +269,7 @@ public void setSortingStrategy(SortingStrategy sortingStrategy) {
   }
 ```
 
-```java
+```javascript
 public abstract class PinDecorator implements PinComponent {
   protected PinComponent decoratedPin;
 
