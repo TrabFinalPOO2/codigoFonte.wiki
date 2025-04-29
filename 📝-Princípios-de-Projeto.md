@@ -12,27 +12,21 @@
 > * Permite adicionar novos tipos de layouts e estratégias de ordenação sem impactar o funcionamento atual do sistema.
 > * Reduz riscos de introdução de erros em código já estabilizado e testado.
 
-### 3. Substituição de Liskov
-> O Princípio de Substituição de Liskov (LSP) determina que objetos de uma classe derivada devem ser substituíveis por objetos da classe base sem alterar a correção do programa.
-> * Demonstrado na hierarquia de pins (ImagePin, VideoPin, ArticlePin) que podem ser utilizados de forma polimórfica onde um Pin genérico é esperado.
-> * Garante que o comportamento esperado é mantido independentemente do tipo específico de pin utilizado.
-> * Preserva a integridade do sistema e facilita a extensão com novos tipos de conteúdo.
-
-### 4. Inversão de Dependência
+### 3. Inversão de Dependência
 > O Princípio de Inversão de Dependência (DIP) estabelece que módulos de alto nível não devem depender de módulos de baixo nível; ambos devem depender de abstrações.
 > * Implementado através de interfaces como SortingStrategy, PinObserver e PinComponent.
 > * Permite que componentes de alto nível operem com abstrações em vez de implementações concretas.
 > * Facilita a substituição de implementações e testes unitários através de mock objects.
 > * Torna o sistema significativamente mais flexível e desacoplado.
 
-### 5. Lei de Demeter
+### 4. Lei de Demeter
 > A Lei de Demeter (LoD) orienta que um objeto deve interagir apenas com seus "amigos próximos", evitando cadeias de acesso a objetos.
 > * Aplicado na forma como os componentes do sistema se comunicam, especialmente no padrão Observer.
 > * Cada observador interage apenas com as informações recebidas diretamente via interface de notificação.
 > * Reduz o acoplamento entre componentes e aumenta a robustez do código.
 > * Facilita modificações localizadas sem efeitos colaterais em partes distantes do sistema.
 
-### 6. Prefira Composição à Herança
+### 5. Prefira Composição à Herança
 > Este princípio recomenda o uso de composição de objetos em vez de herança para reutilização de código.
 > * Implementado através do padrão Decorator que envolve objetos dentro de outros objetos.
 > * Permite adicionar comportamentos em tempo de execução sem criar uma explosão de subclasses.
