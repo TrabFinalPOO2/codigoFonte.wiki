@@ -1,196 +1,49 @@
-## 📌 Descrição dos Princípios Utilizados  
+## 📌 Descrição dos Princípios Utilizados
 
-1. Responsabilidade Única 
+### 1. Responsabilidade Única
+> O Princípio da Responsabilidade Única (SRP) estabelece que uma classe deve ter apenas um motivo para mudar.
+> * Implementado no Singleton ConfigurationManager que centraliza exclusivamente a gestão de configurações da aplicação.
+> * Facilita manutenção e testabilidade ao isolar funcionalidades específicas em classes dedicadas.
+> * Exemplo: Separação clara entre classes que gerenciam configurações, criam pins e implementam algoritmos de ordenação.
 
-> O Princípio da Responsabilidade Única (SRP) estabelece que uma classe deve ter apenas um motivo para mudar, ou seja, deve ser responsável por uma única parte da funcionalidade do sistema. Isso facilita a manutenção, o entendimento e a reutilização do código, evitando que alterações em um comportamento afetem indevidamente outros. No projeto, isso é evidenciado pela separação clara de responsabilidades entre as classes que gerenciam configurações, criam pins e implementam estratégias de ordenação, facilitando a manutenção e reutilização do código.
+### 2. Aberto/Fechado
+> O Princípio Aberto/Fechado (OCP) define que entidades de software devem estar abertas para extensão, mas fechadas para modificação.
+> * Aplicado nas classes BoardLayoutFactory e LayoutFactory que possibilitam a criação de diferentes layouts sem alterar o código existente.
+> * Permite adicionar novos tipos de layouts e estratégias de ordenação sem impactar o funcionamento atual do sistema.
+> * Reduz riscos de introdução de erros em código já estabilizado e testado.
 
-2. Aberto/Fechado
+### 3. Substituição de Liskov
+> O Princípio de Substituição de Liskov (LSP) determina que objetos de uma classe derivada devem ser substituíveis por objetos da classe base sem alterar a correção do programa.
+> * Demonstrado na hierarquia de pins (ImagePin, VideoPin, ArticlePin) que podem ser utilizados de forma polimórfica onde um Pin genérico é esperado.
+> * Garante que o comportamento esperado é mantido independentemente do tipo específico de pin utilizado.
+> * Preserva a integridade do sistema e facilita a extensão com novos tipos de conteúdo.
 
-> O Princípio Aberto/Fechado (OCP) define que as classes devem estar abertas para extensão, mas fechadas para modificação, permitindo que novas funcionalidades sejam adicionadas por meio de heranças ou composição. No projeto, este princípio é aplicado através do uso de padrões como Strategy e Decorator, permitindo que novas estratégias de ordenação e funcionalidades de pins sejam adicionadas sem modificar o código existente, reduzindo riscos de erros em partes estáveis do sistema.
+### 4. Inversão de Dependência
+> O Princípio de Inversão de Dependência (DIP) estabelece que módulos de alto nível não devem depender de módulos de baixo nível; ambos devem depender de abstrações.
+> * Implementado através de interfaces como SortingStrategy, PinObserver e PinComponent.
+> * Permite que componentes de alto nível operem com abstrações em vez de implementações concretas.
+> * Facilita a substituição de implementações e testes unitários através de mock objects.
+> * Torna o sistema significativamente mais flexível e desacoplado.
 
-3. Substituição de Liskov
+### 5. Lei de Demeter
+> A Lei de Demeter (LoD) orienta que um objeto deve interagir apenas com seus "amigos próximos", evitando cadeias de acesso a objetos.
+> * Aplicado na forma como os componentes do sistema se comunicam, especialmente no padrão Observer.
+> * Cada observador interage apenas com as informações recebidas diretamente via interface de notificação.
+> * Reduz o acoplamento entre componentes e aumenta a robustez do código.
+> * Facilita modificações localizadas sem efeitos colaterais em partes distantes do sistema.
 
-> O Princípio de Substituição de Liskov (LSP) afirma que objetos de uma classe derivada devem poder substituir objetos da classe base sem alterar o comportamento esperado do sistema. No projeto, isso é demonstrado na hierarquia dos diferentes tipos de pins (ImagePin, VideoPin, ArticlePin) que podem ser usados de forma polimórfica em qualquer contexto que espere um objeto do tipo Pin, garantindo a integridade do sistema.
-
-4.  Inversão de Dependência
-
-> O Princípio de Inversão de Dependência (DIP) orienta que módulos de alto nível não devem depender de módulos de baixo nível, ambos devem depender de abstrações. No projeto, isso é implementado através do uso de interfaces como PinComponent, PinObserver e SortingStrategy, permitindo que os componentes de alto nível trabalhem com abstrações em vez de implementações concretas, tornando o sistema mais flexível e desacoplado.
-
-5. Demeter
-
-> A Lei de Demeter (LoD) recomenda que um objeto deve se comunicar apenas com seus objetos diretamente associados. No projeto, isso é observado na forma como os componentes interagem, especialmente nas classes que utilizam o padrão Observer, onde cada observador interage apenas com as informações necessárias recebidas através da interface de notificação, sem precisar conhecer os detalhes internos dos outros componentes.
+### 6. Prefira Composição à Herança
+> Este princípio recomenda o uso de composição de objetos em vez de herança para reutilização de código.
+> * Implementado através do padrão Decorator que envolve objetos dentro de outros objetos.
+> * Permite adicionar comportamentos em tempo de execução sem criar uma explosão de subclasses.
+> * Exemplo: PinDecorators que adicionam funcionalidades como destaque e compartilhamento social aos pins.
+> * Oferece maior flexibilidade e evita os problemas associados a hierarquias de herança profundas.
 
 ---
 
-## 📌 Exemplos de Código  
+## 📌 Exemplos de Código
 
 ### 📖 Princípio: Responsabilidade Única
-
-Aplicado na separação de responsabilidades entre classes como PinFactory e as estratégias de ordenação.
-
-```javascript
-public class BoardLayoutFactory {
-
-  public static BoardLayout createLayout(String type) {
-    return switch (type.toLowerCase()) {
-      case "grid" -> new BoardGridLayout();
-      case "list" -> new BoardListLayout();
-      case "masonry" -> new BoardMasonryLayout();
-      default -> new BoardGridLayout(); // Layout padrão
-    };
-  }
-}
-
-public class LayoutFactory {
-
-  public static PinLayout createLayout(String type) {
-    return switch (type.toLowerCase()) {
-      case "grid" -> new GridLayout();
-      case "list" -> new ListLayout();
-      case "masonry" -> new MasonryLayout();
-      default -> new GridLayout(); // Layout padrão
-    };
-  }
-}
-```
-Em nossa implementação do Princípio de Responsabilidade Única, buscamos isolar cada funcionalidade em classes específicas. Inicialmente, tínhamos classes com múltiplas responsabilidades, o que tornava o código confuso e difícil de manter. Ao refatorar e aplicar o SRP, conseguimos um código muito mais organizado e testável.
-
-### 📖 Princípio: Aberto/Fechado 
-
-Aplicado nas estratégias de ordenação e nos decoradores de pins.
-
-```javascript
-public interface SortingStrategy {
-  <T> List<T> sort(List<T> items);
-  String getDescription();
-}
-
-public class PopularityStrategy implements SortingStrategy {
-  @Override
-  public <T> List<T> sort(List<T> items) {
-    return items.stream()
-        .sorted((o1, o2) -> {
-          if (o1 instanceof Pin && o2 instanceof Pin) 
-              return ((Pin) o2).getLikes() - ((Pin) o1).getLikes();
-          return 0;
-        })
-        .collect(Collectors.toList());
-  }
-  
-  @Override
-  public String getDescription() {
-    return "Ordenar por Popularidade";
-  }
-}
-```
-Ao aplicar o Princípio Aberto/Fechado com o padrão Strategy, enfrentamos o desafio inicial de identificar quais partes do sistema realmente precisavam ser extensíveis. Descobrimos que a ordenação de pins era um ponto crítico que necessitava de flexibilidade, e a implementação das estratégias nos permitiu adicionar novos algoritmos de ordenação sem modificar o código existente.
-
-### 📖 Princípio: Substituição de Liskov  
-
-Aplicado na hierarquia de classes Pin, ImagePin, VideoPin e ArticlePin.
-
-```javascript
-public abstract class Pin {
-    private Long id;
-    private String title;
-    private String description;
-    private LocalDateTime createdAt;
-    private int likes;
-    private Long userId;
-    
-    public void incrementLikes() {
-        this.likes++;
-    }
-    
-    // Getters e setters
-}
-
-public class ImagePin extends Pin {
-    private String imageUrl;
-    
-    public ImagePin(String title, String description, String imageUrl, Long userId) {
-        super();
-        setTitle(title);
-        setDescription(description);
-        setCreatedAt(LocalDateTime.now());
-        setLikes(0);
-        setUserId(userId);
-        this.imageUrl = imageUrl;
-    }
-    
-    // Métodos específicos que não quebram o comportamento esperado
-}
-```
-A aplicação do Princípio de Substituição de Liskov na hierarquia de pins foi um desafio interessante. Precisamos garantir que todos os tipos específicos de pins mantivessem o contrato estabelecido pela classe base, permitindo que qualquer código que espere um Pin genérico funcione corretamente com ImagePin, VideoPin ou ArticlePin.
-
-### 📖 Princípio: Inversão de Dependência 
- 
-Aplicado no uso de interfaces para desacoplar componentes de alto e baixo nível.
-
-```javascript
-public interface PinObserver {
-  void update(String message, Long pinId);
-}
-
-// Classe de alto nível que depende da abstração, não da implementação
-@Service
-public class PinNotificationService implements PinSubject {
-  private List<PinObserver> observers = new ArrayList<>();
-  
-  @Override
-  public void registerObserver(PinObserver observer) {
-    observers.add(observer);
-  }
-  
-  // O serviço trabalha com a interface PinObserver, não com implementações específicas
-  @Override
-  public void notifyObservers(String message, Long pinId) {
-    for (PinObserver observer : observers) {
-      observer.update(message, pinId);
-    }
-  }
-}
-```
-Um dos principais desafios na aplicação do Princípio de Inversão de Dependência foi encontrar o nível adequado de abstração. Inicialmente, criamos abstrações muito específicas ou muito genéricas, o que não trazia os benefícios esperados. Após algumas iterações, conseguimos abstrações equilibradas como PinObserver e SortingStrategy, que desacoplaram efetivamente os componentes do sistema.
-
-### 📖 Princípio: Demeter  
-
-Aplicado na comunicação entre componentes, evitando cadeias de acesso a objetos.
-
-```javascript
-@Component
-public class ActivityLogObserver implements PinObserver {
-  private List<String> activityLog = new ArrayList<>();
-  
-  @Override
-  public void update(String message, Long pinId) {
-    String logEntry = LocalDateTime.now() + " - Pin #" + pinId + ": " + message;
-    activityLog.add(logEntry);
-    System.out.println("Log registrado: " + logEntry);
-  }
-  
-  public List<String> getRecentActivities() {
-    int size = activityLog.size();
-    return activityLog.subList(Math.max(0, size - 10), size);
-  }
-}
-```
-A aplicação da Lei de Demeter nos fez repensar várias partes do código onde tínhamos longas cadeias de chamadas de método. Percebemos que isso criava um acoplamento excessivo e tornava o código frágil a mudanças. Ao reestruturar para respeitar a Lei de Demeter, obtivemos um código mais resiliente e fácil de manter, embora às vezes isso tenha exigido a criação de métodos adicionais para encapsular comportamentos.
-
-
-```javascript
-// Método que utiliza o padrão Factory para criar um layout para exibição de pins
-  public String renderBoardLayout(String layoutType, Board board) {
-    PinLayout layout = LayoutFactory.createLayout(layoutType);
-    return layout.renderWithPins(board.getPins(), board.getId());
-  }
-
-// Método original para retrocompatibilidade
-  public String renderBoardLayout(String layoutType) {
-    PinLayout layout = LayoutFactory.createLayout(layoutType);
-    return layout.render();
-  }
-```
 
 ```javascript
 public static void main(String[] args) {
@@ -218,24 +71,28 @@ public static void main(String[] args) {
     return "about";
   }
 ```
+
+Este exemplo demonstra claramente o Princípio de Responsabilidade Única através do ConfigurationManager implementado como Singleton. Esta classe tem uma única responsabilidade bem definida: gerenciar as configurações globais da aplicação. A configuração é inicializada no início da aplicação e depois utilizada em diferentes partes do sistema, como no controlador que renderiza a página "about". O padrão Singleton garante que exista apenas uma instância das configurações, mantendo a consistência em toda a aplicação. Antes desta implementação, as configurações estavam espalhadas por diferentes classes, dificultando a manutenção. Com a centralização, conseguimos simplificar a gestão de configurações e facilitar atualizações futuras.
+
+### 📖 Princípio: Aberto/Fechado
+
 ```javascript
-@Component
-public class ActivityLogObserver implements PinObserver {
-  private List<String> activityLog = new ArrayList<>();
+// Método que utiliza o padrão Factory para criar um layout para exibição de pins
+public String renderBoardLayout(String layoutType, Board board) {
+  PinLayout layout = LayoutFactory.createLayout(layoutType);
+  return layout.renderWithPins(board.getPins(), board.getId());
+}
 
-  @Override
-  public void update(String message, Long pinId) {
-    String logEntry = LocalDateTime.now() + " - Pin #" + pinId + ": " + message;
-    activityLog.add(logEntry);
-    System.out.println("Log registrado: " + logEntry);
-  }
-
-  public List<String> getRecentActivities() {
-    // Retorna as últimas 10 atividades ou menos se não houver 10
-    int size = activityLog.size();
-    return activityLog.subList(Math.max(0, size - 10), size);
-  }
+// Método original para retrocompatibilidade
+public String renderBoardLayout(String layoutType) {
+  PinLayout layout = LayoutFactory.createLayout(layoutType);
+  return layout.render();
+}
 ```
+
+Este código exemplifica o Princípio Aberto/Fechado através do padrão Factory. O LayoutFactory cria diferentes tipos de layouts (Grid, List, Masonry) sem expor seus detalhes de implementação. O sistema está fechado para modificação pois não precisamos alterar o código do factory quando adicionamos um novo tipo de layout - basta criar uma nova classe concreta que implemente a interface PinLayout. Ao mesmo tempo, está aberto para extensão, permitindo a adição de novos layouts sem impactar o código existente. A sobrecarga do método renderBoardLayout demonstra como mantivemos a retrocompatibilidade enquanto expandimos a funcionalidade, permitindo agora renderizar layouts com pins específicos de um quadro. Esta abordagem reduziu significativamente a necessidade de modificar código existente quando novos tipos de layout foram implementados.
+
+### 📖 Princípio: Inversão de Dependência
 
 ```javascript
 public interface SortingStrategy {
@@ -260,14 +117,33 @@ public void setSortingStrategy(SortingStrategy sortingStrategy) {
   }
 ```
 
+Este exemplo ilustra perfeitamente o Princípio de Inversão de Dependência. O PinService (módulo de alto nível) não depende diretamente de implementações concretas de algoritmos de ordenação, mas sim da abstração SortingStrategy. A estratégia de ordenação pode ser injetada através do método setSortingStrategy, permitindo trocar a lógica de ordenação em tempo de execução. Esta abordagem torna o sistema muito mais flexível e facilita os testes unitários, pois podemos facilmente substituir a estratégia real por um mock durante os testes. Inicialmente, o PinService tinha múltiplos métodos condicionais para diferentes ordenações (por data, popularidade, etc.), o que tornava a classe complexa e difícil de manter. Com a implementação do DIP, conseguimos uma separação clara de responsabilidades e um código mais limpo e extensível.
+
+### 📖 Princípio: Lei de Demeter
+
 ```javascript
-@Override
+@Component
+public class ActivityLogObserver implements PinObserver {
+  private List<String> activityLog = new ArrayList<>();
+
+  @Override
   public void update(String message, Long pinId) {
     String logEntry = LocalDateTime.now() + " - Pin #" + pinId + ": " + message;
     activityLog.add(logEntry);
     System.out.println("Log registrado: " + logEntry);
   }
+
+  public List<String> getRecentActivities() {
+    // Retorna as últimas 10 atividades ou menos se não houver 10
+    int size = activityLog.size();
+    return activityLog.subList(Math.max(0, size - 10), size);
+  }
+}
 ```
+
+Este código demonstra a Lei de Demeter (Princípio do Menor Conhecimento) em ação. O observer ActivityLogObserver interage apenas com objetos diretamente associados a ele, evitando cadeias de chamadas que criariam acoplamento excessivo. Quando recebe uma notificação através do método update(), ele trabalha apenas com os parâmetros fornecidos (message e pinId) e seus próprios atributos internos (activityLog), sem precisar navegar por estruturas de objetos complexas. O método getRecentActivities() também segue este princípio, manipulando apenas a lista interna. Esta implementação reduz significativamente o acoplamento entre componentes do sistema. Anteriormente, tínhamos observadores que acessavam diretamente o estado interno de outros objetos através de longas cadeias de chamadas de método, o que tornava o código frágil a mudanças. Com a aplicação da Lei de Demeter, conseguimos um código mais robusto e modular.
+
+### 📖 Princípio: Prefira Composição à Herança
 
 ```javascript
 public abstract class PinDecorator implements PinComponent {
@@ -300,3 +176,5 @@ public String renderPin(Pin pin) {
     return basicPin.render();
   }
 ```
+
+Este exemplo demonstra perfeitamente o princípio "Prefira Composição à Herança" através do padrão Decorator. Em vez de criar uma hierarquia complexa de subclasses para cada combinação possível de funcionalidades (como PinComDestaque, PinComCompartilhamentoSocial, PinComDestaqueECompartilhamentoSocial), utilizamos a composição para adicionar comportamentos dinamicamente. O PinDecorator encapsula um componente PinComponent e delega chamadas para ele, permitindo o encadeamento de múltiplos decoradores. No método renderPin(), vemos como essa abordagem permite adicionar comportamentos condicionalmente em tempo de execução: primeiro criamos um pin básico, depois adicionamos o destaque se necessário, e por fim adicionamos o compartilhamento social. Este modelo evita a "explosão de classes" que teríamos com herança e oferece muito mais flexibilidade. Inicialmente tentamos uma abordagem baseada puramente em herança, mas rapidamente percebemos que ficaria inviável à medida que novas funcionalidades fossem adicionadas.
